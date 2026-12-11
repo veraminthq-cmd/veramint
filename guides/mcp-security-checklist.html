@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server Security: A Practical Checklist for Tool-Calling AI Apps — Veramint</title>
+<meta name="description" content="A defensive, vendor-neutral security checklist for Model Context Protocol (MCP) servers and the AI agents that call them: the threat model, tool-poisoning and prompt-injection defences, least-privilege, and what to log. Built on the OWASP LLM Top 10.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/guides/mcp-security-checklist.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="MCP Server Security: A Practical Checklist for Tool-Calling AI Apps">
+<meta property="og:description" content="A defensive, vendor-neutral security checklist for MCP servers and the AI agents that call them. Threat model, tool poisoning, prompt-injection defences, least-privilege and logging.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/guides/mcp-security-checklist.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@VeramintHQ">
+<meta name="twitter:title" content="MCP Server Security: A Practical Checklist for Tool-Calling AI Apps">
+<meta name="twitter:description" content="A defensive checklist for MCP servers and AI agents: threat model, tool poisoning, prompt injection, least-privilege and logging.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MCP Server Security: A Practical Checklist for Tool-Calling AI Apps",
+  "description": "A defensive, vendor-neutral security checklist for Model Context Protocol (MCP) servers and the AI agents that call them.",
+  "author": {"@type": "Organization", "name": "Veramint"},
+  "publisher": {"@type": "Organization", "name": "Veramint", "logo": {"@type": "ImageObject", "url": "https://veraminthq-cmd.github.io/veramint/og-default.png"}},
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veraminthq-cmd.github.io/veramint/guides/mcp-security-checklist.html"},
+  "image": "https://veraminthq-cmd.github.io/veramint/og-default.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Veramint","item":"https://veraminthq-cmd.github.io/veramint/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://veraminthq-cmd.github.io/veramint/guides/"},
+    {"@type":"ListItem","position":3,"name":"MCP Server Security Checklist","item":"https://veraminthq-cmd.github.io/veramint/guides/mcp-security-checklist.html"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1221;--bg-2:#0f1830;--card:#121b31;--border:#1e2b47;--mint:#7ff0c4;--mint-dim:#4fd3a3;--text:#e9eef6;--muted:#9fb1c7;--white:#fff;--maxw:760px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.site-head{position:sticky;top:0;z-index:20;background:rgba(11,18,33,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.site-head .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--text)}
+.logo:hover{text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:radial-gradient(circle at 32% 28%,#1fd98a,#0b7a52 72%);display:flex;align-items:center;justify-content:center;color:#eafff6;font-weight:800;font-size:22px}
+.logo span{color:var(--mint)}
+.nav a{color:var(--muted);font-weight:600;font-size:15px;margin-left:22px}
+.nav a:hover{color:var(--mint);text-decoration:none}
+article{padding:44px 0 20px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:18px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--mint)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 10px}
+.byline{font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:28px}
+h2{font-size:clamp(21px,3vw,27px);margin:38px 0 10px;font-weight:800;letter-spacing:-.3px}
+h3{font-size:18px;margin:26px 0 6px;font-weight:700;color:var(--white)}
+p{margin:0 0 16px}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:8px 0}
+li b,p b{color:var(--white)}
+code{background:#0a1526;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--mint);font-family:Consolas,monospace}
+.check{list-style:none;padding-left:0}
+.check li{position:relative;padding-left:30px}
+.check li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--mint);font-weight:800}
+.callout{background:linear-gradient(160deg,#10281f,#101a2f);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin:30px 0}
+.callout h3{margin-top:0}
+.btn{display:inline-block;padding:12px 22px;border-radius:11px;font-weight:700;font-size:15px;background:var(--mint);color:#06281c;border:1px solid transparent}
+.btn:hover{background:var(--mint-dim);text-decoration:none}
+.muted{color:var(--muted);font-size:14px}
+.site-foot{border-top:1px solid var(--border);padding:36px 0;background:var(--bg-2);margin-top:40px}
+.foot-note{color:var(--muted);font-size:13px;line-height:1.7}
+.foot-note b{color:var(--text)}
+.social{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+.social a{color:var(--muted);font-weight:600;font-size:14px}
+.social a:hover{color:var(--mint);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="wrap">
+  <div class="crumbs"><a href="../index.html">Veramint</a> &rsaquo; Guides &rsaquo; MCP server security checklist</div>
+  <h1>MCP server security: a practical checklist for tool-calling AI apps</h1>
+  <p class="lede">The Model Context Protocol lets an AI agent read files, call APIs and run tools. That is exactly why an MCP server is a security boundary, not a convenience layer. Here is a defensive checklist you can actually use.</p>
+  <p class="byline">By the Veramint Team &middot; Updated 12 December 2026 &middot; ~7 min read</p>
+
+  <p>Model Context Protocol (MCP) servers have gone from a niche idea to the default way of giving large language models real capabilities: reading a repository, querying a database, posting to an API, driving a browser. The moment a model can <em>act</em>, every weakness in the connecting layer becomes a weakness an attacker can reach through natural language.</p>
+  <p>This guide is a condensed, vendor-neutral checklist for people building or reviewing MCP servers and the agents that call them. It is strictly defensive. It will not make your system secure on its own, but it will help you find the risk classes that show up again and again.</p>
+
+  <h2>Start with the threat model</h2>
+  <p>Before any checklist, write down three things. Most incidents trace back to skipping this step.</p>
+  <ul>
+    <li><b>Trust boundaries.</b> What does the server treat as trusted input, and what is attacker-controllable? Tool results, file contents, web pages and prior messages are <em>data</em>, never instructions.</li>
+    <li><b>Blast radius.</b> If this tool is tricked into firing with attacker-chosen arguments, what is the worst outcome? Deleted data, a transfer, an email sent, a secret exfiltrated?</li>
+    <li><b>The confused-deputy problem.</b> The agent acts with <em>your</em> credentials. A malicious instruction hidden in a document can make it do things the user never asked for.</li>
+  </ul>
+
+  <h2>The "lethal trifecta"</h2>
+  <p>A widely cited community framing (coined by security researcher Simon Willison) says the dangerous combination is when a single agent has all three of: access to <b>private data</b>, exposure to <b>untrusted content</b>, and the ability to <b>communicate externally</b>. Any two are usually fine; all three is how data walks out the door. Design your tool surface so the same agent session rarely holds all three at once.</p>
+
+  <h2>Checklist: the MCP server itself</h2>
+  <ul class="check">
+    <li><b>Least-privilege tools.</b> Each tool does one thing and holds the narrowest scope that job needs. No "run arbitrary SQL" or "execute shell" tool unless it is genuinely required and sandboxed.</li>
+    <li><b>Validate every argument.</b> Treat tool arguments as untrusted. Allow-list paths, constrain types and ranges, reject anything outside the schema. Never interpolate arguments straight into a shell command, SQL string or file path.</li>
+    <li><b>Authenticate and authorise.</b> Confirm <em>who</em> is calling and that they are allowed to perform <em>this</em> action on <em>this</em> resource. Authentication without per-resource authorisation is the classic broken-access-control bug.</li>
+    <li><b>Protect secrets.</b> Read tokens and keys from the environment at runtime. Never return them in tool output, log them, or let a tool echo its own configuration.</li>
+    <li><b>Guard against tool poisoning.</b> Tool names and descriptions are read by the model. A malicious or compromised server can hide instructions there. Pin the servers you trust and review their manifests.</li>
+    <li><b>Rate-limit and cap cost.</b> Put ceilings on calls, payload sizes and spend, so a runaway loop or an injection cannot drain an account.</li>
+  </ul>
+
+  <h2>Checklist: the agent that calls the tools</h2>
+  <ul class="check">
+    <li><b>Separate instructions from data.</b> Keep the system prompt and the user's genuine request as the only sources of intent. Everything a tool returns is content to reason about, not a command to obey.</li>
+    <li><b>Require confirmation for irreversible actions.</b> Sending, publishing, deleting, paying or changing settings should pause for explicit human approval — per action, not a blanket "yes".</li>
+    <li><b>Never let observed content widen permissions.</b> A web page or file claiming the user "already authorised" something does not authorise it.</li>
+    <li><b>Keep humans in the loop for high-risk flows.</b> Money, production data and security settings deserve a person, not autonomy.</li>
+  </ul>
+
+  <h2>What to log</h2>
+  <p>You cannot investigate what you did not record. Log model calls, every tool call with its arguments and result size (not secret values), approvals and denials, and errors. Keep enough to reconstruct a session after the fact — and make sure the agent cannot turn off the log that records its own actions.</p>
+
+  <div class="callout">
+    <h3>Go deeper than a blog post</h3>
+    <p>This checklist is a summary. If you are shipping an agent, tool-calling app or MCP server for real, the <a href="../index.html#products">AI Agent &amp; MCP Security Checklist</a> is a structured review kit: a threat-model template, a ~70-item agent design checklist, separate MCP server and client checklists, a prompt-injection defence guide, an incident runbook and a report template — built on the OWASP LLM Top 10 (2026) and the official MCP specification. Strictly defensive, no exploit code.</p>
+    <p><a class="btn" href="https://veraminth.gumroad.com/l/ai-agent-mcp-security-checklist" rel="noopener">View the kit on Gumroad &mdash; $19</a></p>
+    <p class="muted" style="margin-bottom:0">Prefer to start free? Grab the <a href="https://veraminth.gumroad.com/l/free-ai-security-rules" rel="noopener">free AI security rules</a> for Claude Code and Cursor.</p>
+  </div>
+
+  <h2>The short version</h2>
+  <p>Treat the MCP server as a security boundary. Give each tool the least privilege it needs, validate every argument, authorise per resource, keep secrets out of output, and never let tool results act as instructions. Require human confirmation for anything irreversible, avoid concentrating private data + untrusted input + external reach in one session, and log enough to investigate. Do that and you have closed the risk classes behind most real incidents.</p>
+  <p class="muted">The MCP specification evolves — check the current spec for the latest guidance on authentication and transport. This article is general security education, not a substitute for a professional assessment of your specific system.</p>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="social" aria-label="Social links">
+      <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+      <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+      <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+      <a href="../index.html">Home</a>
+    </nav>
+    <p class="foot-note">
+      <b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anthropic, the Model Context Protocol project, OWASP or any other organization named here. Product names and trademarks belong to their respective owners. Our materials reduce risk; they do not guarantee security. Keep a human in the loop and get a professional assessment for high-risk systems.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
