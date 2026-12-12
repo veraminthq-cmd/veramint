@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent &amp; MCP Security Checklist — Prompt Injection Defense &amp; OWASP LLM Top 10 | Veramint</title>
+<meta name="description" content="A defensive review kit for teams building or deploying LLM agents, tool-calling apps and MCP servers: a threat model, three checklists (about 70+ items), prompt-injection defences, an incident runbook and a 14-page PDF guide. Run your first review in 60 minutes.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/ai-agent-mcp-security-checklist.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="AI Agent & MCP Security Checklist — Prompt Injection Defense & OWASP LLM Top 10">
+<meta property="og:description" content="A defensive review kit for LLM agents, tool-calling apps and MCP servers: threat model, three checklists, prompt-injection defences and an incident runbook.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/ai-agent-mcp-security-checklist.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/ai-agent-mcp-security-checklist.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent & MCP Security Checklist — Veramint">
+<meta name="twitter:description" content="Defensive review kit for LLM agents, tool-calling apps and MCP servers. OWASP LLM Top 10.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/ai-agent-mcp-security-checklist.png">
+<link rel="icon" href="../assets/ai-agent-mcp-security-checklist.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"AI Agent & MCP Security Checklist","image":"https://veraminthq-cmd.github.io/veramint/assets/ai-agent-mcp-security-checklist.png","description":"A defensive security review kit for AI agents, tool-calling apps and Model Context Protocol servers and clients: a threat model template, an agent design checklist, MCP server and client checklists, a prompt-injection defence guide, an incident runbook, a report template and a 14-page PDF guide built on OWASP and the MCP specification.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software Development","offers":{"@type":"Offer","price":"19.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/ai-agent-mcp-security-checklist"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"AI Agent & MCP Security Checklist","item":"https://veraminthq-cmd.github.io/veramint/products/ai-agent-mcp-security-checklist.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / AI Agent &amp; MCP Security Checklist</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/ai-agent-mcp-security-checklist.png" alt="AI Agent and MCP Security Checklist cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>AI Agent &amp; MCP Security Checklist</h1>
+          <p class="tagline">Your agent can act. Has anyone reviewed what it can do? A structured, defensive review for AI agents, tool-calling apps and MCP servers.</p>
+          <div class="buybox">
+            <span class="price">$19</span>
+            <p class="note">One-time purchase. Run your first review in 60 minutes.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/ai-agent-mcp-security-checklist" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> ZIP (Markdown checklists + PDF)</li>
+              <li><b>Install:</b> copy into your tracker or wiki</li>
+              <li><b>Built on:</b> OWASP LLM Top 10 &amp; the MCP spec</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>An LLM agent with tools can send email, move money, change production and read every document its credentials reach. A single sentence hidden in a web page, a PDF or a tool description can steer it. Prompt injection is #1 on the OWASP Top 10 for LLM Applications, and Excessive Agency climbed to #3 in the 2026 edition. This kit gives your team a structured, defensive review, where every item is a concrete control you enforce outside the prompt.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>Threat model template</b>: assets, trust boundaries, an inventory of untrusted inputs (users, retrieved documents, web pages, tool outputs, tool descriptions, memory, other agents), and a STRIDE table adapted to agents.</li>
+          <li><b>Agent design checklist (about 70 items)</b>: least-privilege tools, human approval enforced outside the prompt, untrusted-content isolation, output validation before SQL/shell/HTML/URLs, per-user memory and RAG access control, rate and cost limits, a kill switch, and audit logging.</li>
+          <li><b>MCP server checklist</b>: authorization, token audience validation, no token passthrough, scoped tokens and step-up, Origin checks and localhost binding, per-tool input validation, tool-description integrity, per-user isolation, logging and supply chain.</li>
+          <li><b>MCP client and host checklist</b>: vetting third-party servers, pinning versions, permission prompts, sandboxing local servers, reviewing tool descriptions for injected instructions, data-egress control and OAuth must-dos.</li>
+          <li><b>Prompt injection defence guide</b>: defence-in-depth layers, what doesn't work on its own, and 18 test categories described abstractly so you can build harmless canary tests.</li>
+          <li><b>Incident response runbook</b>: contain, revoke tokens, preserve logs and context, find the root cause, fix the control.</li>
+          <li><b>Review report template</b>: findings with severity, owner, due date and sign-off.</li>
+          <li><b>14-page illustrated PDF guide</b> and a sources file with dates and open questions.</li>
+        </ul>
+
+        <h2>Built on primary sources</h2>
+        <ul>
+          <li>OWASP Top 10 for LLM Applications (2026, with 2025 IDs for comparison).</li>
+          <li>OWASP Top 10 for Agentic Applications 2026 and the OWASP LLM Prompt Injection Prevention Cheat Sheet.</li>
+          <li>The official MCP specification (2026-07-28 and 2025-11-25): Authorization, Security Best Practices, Transports and Tools.</li>
+        </ul>
+
+        <div class="callout"><b>Strictly defensive.</b> No attack payloads, no jailbreak prompt lists, no exploit code. The kit describes risk classes and controls, so it is safe to share across your team. <b>Honest note:</b> no checklist can make an AI system secure, and prompt injection has no complete fix today.</div>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/ai-agent-mcp-security-checklist" rel="noopener">Get the AI Agent &amp; MCP Security Checklist — $19</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Veramint is independent and is not affiliated with, endorsed by or sponsored by OWASP, Anthropic or the Model Context Protocol project.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by OWASP, Anthropic or the Model Context Protocol project. Trademarks belong to their respective owners. No checklist can make an AI system secure; this kit helps you find known risk classes and limit the damage.</p>
+  </div>
+</footer>
+</body>
+</html>

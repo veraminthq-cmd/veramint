@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure AI Code Review — A Claude Skill for OWASP-Mapped PR Reviews | Veramint</title>
+<meta name="description" content="A 7-step security review skill for AI-written code: OWASP-mapped findings with exploit scenarios and minimal fixes, a dependency audit for slopsquatting, an LLM feature review and a clear BLOCK / MERGE verdict. Works with Claude Code and SKILL.md agents.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/secure-ai-code-review-skill.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Secure AI Code Review — A Claude Skill for OWASP-Mapped PR Reviews">
+<meta property="og:description" content="A 7-step security review for AI-written code: OWASP-mapped findings, dependency audit, LLM review and a clear merge verdict.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/secure-ai-code-review-skill.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-ai-code-review-skill.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Secure AI Code Review (Claude skill) — Veramint">
+<meta name="twitter:description" content="A 7-step OWASP-mapped security review for AI-written code, with a clear merge verdict.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-ai-code-review-skill.png">
+<link rel="icon" href="../assets/secure-ai-code-review-skill.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Secure AI Code Review (Claude skill)","image":"https://veraminthq-cmd.github.io/veramint/assets/secure-ai-code-review-skill.png","description":"A SKILL.md security review for AI-written code: a 7-step workflow with OWASP-mapped findings, exploit scenarios, minimal fixes, a supply-chain dependency audit, an OWASP LLM Top 10 review and a BLOCK / MERGE verdict. Includes four reference files, a full sample review and a README.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software Development","offers":{"@type":"Offer","price":"15.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/secure-ai-code-review-skill"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"Secure AI Code Review","item":"https://veraminthq-cmd.github.io/veramint/products/secure-ai-code-review-skill.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Secure AI Code Review</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/secure-ai-code-review-skill.png" alt="Secure AI Code Review skill cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Secure AI Code Review</h1>
+          <p class="tagline">A repeatable, OWASP-mapped security review your agent runs on AI-written code before you merge.</p>
+          <div class="buybox">
+            <span class="price">$15</span>
+            <p class="note">A Claude skill (SKILL.md). One-time purchase.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-ai-code-review-skill" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> SKILL.md + 4 reference files + sample</li>
+              <li><b>Works with:</b> Claude Code &amp; SKILL.md agents</li>
+              <li><b>Safe:</b> no scripts, no network, no credentials</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>AI assistants write code fast, and they fail in predictable ways: hardcoded keys, string-built queries, missing object-level authorisation, invented package names, disabled TLS checks and "temporary" bypasses that never get removed. Secure AI Code Review gives your agent a repeatable workflow to catch them before you merge.</p>
+
+        <h2>The 7-step workflow</h2>
+        <ul>
+          <li><b>1. Scope</b>: detects stack, entry points, trust boundaries, and whether dependencies or LLM features changed.</li>
+          <li><b>2. Checklist</b>: 60+ items mapped to OWASP Top 10 (2021) and the OWASP Top 10 for LLM Applications, starting with AI-specific red flags.</li>
+          <li><b>3. Findings</b>: severity, OWASP category, <code>file:line</code>, a one-sentence exploit scenario, the minimal fix as code, and a confidence level. No style noise, no invented problems.</li>
+          <li><b>4. Dependency audit</b>: flags hallucinated or slopsquatted names, unused packages, loose version pins and install scripts, with scan commands for npm, pnpm, yarn, Python, Go, Rust and OSV-Scanner.</li>
+          <li><b>5. LLM feature review</b>: prompt injection (direct and indirect), output handling, excessive agency, sensitive data, system-prompt leakage, retrieval access control and cost limits.</li>
+          <li><b>6. Optional CI setup</b>: a free GitHub Actions workflow (gitleaks, Semgrep OSS, OSV-Scanner), added only if you agree.</li>
+          <li><b>7. Verdict</b>: BLOCK / MERGE WITH FOLLOW-UPS / MERGE, with must-fix items, follow-ups and stated limits.</li>
+        </ul>
+
+        <h2>What's included</h2>
+        <ul>
+          <li><code>SKILL.md</code>: workflow, finding format, severity guide, verdict rules.</li>
+          <li><code>references/checklist.md</code>: the full OWASP-mapped checklist (sections A to K).</li>
+          <li><code>references/dependency-audit.md</code>: supply-chain audit procedure.</li>
+          <li><code>references/llm-review.md</code>: OWASP LLM Top 10 review procedure.</li>
+          <li><code>references/security-scan.yml</code>: a GitHub Actions template.</li>
+          <li><code>examples/sample-review.md</code>: a complete sample review so you see the output before installing.</li>
+          <li><code>README.md</code>: install and usage.</li>
+        </ul>
+
+        <div class="callout"><b>Safe by design:</b> no scripts, no runtime network access, no credentials. The agent reads only your project files, never runs your app, and never writes exploit code.</div>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-ai-code-review-skill" rel="noopener">Get Secure AI Code Review — $15</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>A review reduces risk; it does not guarantee security. Keep a human in the loop and get a professional assessment for high-risk systems. OWASP is a trademark of the OWASP Foundation; this skill is independent.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anthropic or the OWASP Foundation. Trademarks belong to their respective owners. A review reduces risk; it does not guarantee security.</p>
+  </div>
+</footer>
+</body>
+</html>
