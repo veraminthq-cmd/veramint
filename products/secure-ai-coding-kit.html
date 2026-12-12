@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure AI Coding Kit — Security Rules for Claude Code, Cursor &amp; Copilot | Veramint</title>
+<meta name="description" content="Make your AI coding assistant write secure code by default. CLAUDE.md, Cursor and Copilot rules mapped to the OWASP Top 10, a 50+ item review checklist for AI PRs, and a free GitHub Actions security scan.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/secure-ai-coding-kit.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Secure AI Coding Kit — Security Rules for Claude Code, Cursor & Copilot">
+<meta property="og:description" content="Make your AI assistant write secure code by default, and catch what slips through in 10 minutes per PR. OWASP-mapped rule files, a review checklist and a free CI scan.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/secure-ai-coding-kit.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-ai-coding-kit.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Secure AI Coding Kit — Veramint">
+<meta name="twitter:description" content="Security rules for Claude Code, Cursor and Copilot, a 50+ item review checklist and a free CI scan.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-ai-coding-kit.png">
+<link rel="icon" href="../assets/secure-ai-coding-kit.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Product",
+  "name":"Secure AI Coding Kit",
+  "image":"https://veraminthq-cmd.github.io/veramint/assets/secure-ai-coding-kit.png",
+  "description":"Security rules for Claude Code, Cursor and Copilot mapped to the OWASP Top 10, a 50+ item review checklist for AI-generated PRs, 6 copy-paste prompts, an illustrated PDF guide and a free GitHub Actions security scan.",
+  "brand":{"@type":"Brand","name":"Veramint"},
+  "category":"Software Development",
+  "offers":{"@type":"Offer","price":"19.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/secure-ai-coding-kit"}
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},
+{"@type":"ListItem","position":2,"name":"Secure AI Coding Kit","item":"https://veraminthq-cmd.github.io/veramint/products/secure-ai-coding-kit.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Secure AI Coding Kit</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/secure-ai-coding-kit.png" alt="Secure AI Coding Kit cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Secure AI Coding Kit</h1>
+          <p class="tagline">Security rules for Claude Code, Cursor &amp; Copilot, so your assistant writes secure code by default.</p>
+          <div class="buybox">
+            <span class="price">$19 <span class="old" style="font-size:16px">$29</span></span>
+            <p class="note">Launch price. One-time purchase, free v1.x updates.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-ai-coding-kit" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> ZIP (Markdown, YAML, PDF)</li>
+              <li><b>Install:</b> copy into your repo, nothing to run</li>
+              <li><b>Languages:</b> any; examples in TS &amp; Python</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>AI assistants write code fast. They also repeat the same security mistakes: hardcoded API keys, string-built SQL, endpoints that check <em>login</em> but not <em>ownership</em>, <code>verify=False</code> "fixes", and packages that don't even exist. The Secure AI Coding Kit fixes that in about five minutes: drop the rule file into your repo and your assistant follows security rules on every request, then add the CI workflow so every push is scanned.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>CLAUDE.md</b>: full security rules for Claude Code, mapped to the OWASP Top 10 and the OWASP Top 10 for LLM Apps.</li>
+          <li><b>Cursor rule</b> (<code>.cursor/rules/security.mdc</code>, always on).</li>
+          <li><b>GitHub Copilot instructions</b> (<code>.github/copilot-instructions.md</code>).</li>
+          <li><b>AGENTS.md</b> for Codex, Gemini CLI, Aider, Windsurf and others.</li>
+          <li><b>50+ item Security Review Checklist</b> for AI-generated PRs, with an "AI red flags" section (hallucinated APIs, leftover bypasses, slopsquatted packages).</li>
+          <li><b>Free CI security scan</b> (GitHub Actions): secrets with gitleaks, code with Semgrep OSS, dependency CVEs with OSV-Scanner. No accounts or tokens; image and action tags ship unpinned, so pin them to digests before relying on it.</li>
+          <li><b>6 copy-paste prompts</b>: PR security review, 15-minute threat model, secure implementation wrapper, dependency audit, endpoint hardening, and LLM feature review.</li>
+          <li><b>Illustrated PDF guide</b>: the 10 most common vulnerabilities in AI-generated code, with bad vs secure code side by side.</li>
+        </ul>
+
+        <h2>Who it's for</h2>
+        <ul>
+          <li>Developers shipping with Claude Code, Cursor or Copilot.</li>
+          <li>Indie hackers and "vibe coders" launching real products with real users.</li>
+          <li>Tech leads who need a lightweight AI-code review standard for their team.</li>
+        </ul>
+
+        <h2>Why this kit</h2>
+        <ul>
+          <li><b>Concrete, not preachy.</b> "Never / Always" rules that models actually follow.</li>
+          <li><b>Works with any language.</b> Scanners cover npm, pip, Go, Rust, Java, Ruby, PHP and .NET.</li>
+          <li><b>Free forever updates.</b> New tools and rules land in the same download.</li>
+        </ul>
+
+        <div class="callout">Prefer to try it first? Start with the free <a href="https://veraminth.gumroad.com/l/free-ai-security-rules" rel="noopener">AI Security Rules</a> (AGENTS.md + Cursor rule), then come back for the full kit.</div>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-ai-coding-kit" rel="noopener">Get the Secure AI Coding Kit — $19</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Independent product, not affiliated with or endorsed by Anthropic, Cursor, GitHub or OWASP. Reduces risk; does not guarantee security.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anthropic, Cursor, GitHub, OWASP or any other organization named on this site. Trademarks belong to their respective owners. Our materials reduce risk; they do not guarantee security.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Coding Cheat Sheets — Python, JavaScript &amp; TypeScript (OWASP) | Veramint</title>
+<meta name="description" content="6 dense, printable one-page cheat sheets showing insecure vs secure code side by side for Python, Node and React/TypeScript, plus a 25-point secure code-review checklist mapped to the OWASP Top 10.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/secure-coding-cheat-sheets.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Secure Coding Cheat Sheets — Python, JavaScript & TypeScript (OWASP)">
+<meta property="og:description" content="6 printable sheets showing insecure vs secure code for Python, Node and React/TypeScript, plus an OWASP code-review checklist.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/secure-coding-cheat-sheets.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-coding-cheat-sheets.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Secure Coding Cheat Sheets — Veramint">
+<meta name="twitter:description" content="Insecure vs secure code for Python, Node and React/TypeScript, plus an OWASP review checklist.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/secure-coding-cheat-sheets.png">
+<link rel="icon" href="../assets/secure-coding-cheat-sheets.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Secure Coding Cheat Sheets (Python & JavaScript/TypeScript)","image":"https://veraminthq-cmd.github.io/veramint/assets/secure-coding-cheat-sheets.png","description":"6 printable one-page cheat sheets showing insecure vs secure code side by side for Python, Python web frameworks, Node, React/TypeScript and auth/crypto, plus a 25-point code-review checklist mapped to the OWASP Top 10.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software Development","offers":{"@type":"Offer","price":"12.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/secure-coding-cheat-sheets"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"Secure Coding Cheat Sheets","item":"https://veraminthq-cmd.github.io/veramint/products/secure-coding-cheat-sheets.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Secure Coding Cheat Sheets</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/secure-coding-cheat-sheets.png" alt="Secure Coding Cheat Sheets cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Secure Coding Cheat Sheets (Python &amp; JS/TS)</h1>
+          <p class="tagline">Write code that passes security review the first time. Insecure vs secure code, side by side, on six printable sheets.</p>
+          <div class="buybox">
+            <span class="price">$12</span>
+            <p class="note">One 7-page PDF, instant download.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-coding-cheat-sheets" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> 7-page A4 PDF (cover + 6 sheets)</li>
+              <li><b>Stacks:</b> Python, Node, React/TypeScript</li>
+              <li><b>Mapped to:</b> OWASP Top 10 (2021)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Most security bugs are the same handful of patterns repeated: a formatted SQL string, a shell command built from user input, a token in localStorage, a JWT decoded but never verified. This pack puts the insecure version next to the secure version on six printable one-page sheets, so you can spot the pattern in your own code and fix it in minutes.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>Python: Injection &amp; Unsafe Input</b>: parameterised SQL, safe identifiers, subprocess argument lists, no eval or pickle on untrusted data, yaml safe_load, path traversal with pathlib, safe tar extraction, defusedxml.</li>
+          <li><b>Python Web: Flask, Django, FastAPI</b>: object-level authorization, CSRF, session and cookie flags, Argon2id and bcrypt hashing, secrets from the environment, an SSRF allow-list pattern, safe file uploads.</li>
+          <li><b>JavaScript and Node</b>: parameterised queries (pg, mysql2, Prisma, Knex), MongoDB type checks, execFile and spawn, no eval or new Function, prototype pollution basics, path traversal, safe deserialization, dependency hygiene.</li>
+          <li><b>Frontend: React and TypeScript</b>: XSS sinks, dangerouslySetInnerHTML with DOMPurify, URL scheme checks, CSP basics, where to store tokens, CORS, open redirects, secure cookies, postMessage and Subresource Integrity.</li>
+          <li><b>Auth &amp; Crypto Quick Reference</b> (Python and Node side by side): secure random tokens, constant-time comparison, HMAC webhook signatures, JWT pitfalls, AES-256-GCM through vetted libraries, TLS verification.</li>
+          <li><b>Secure Code Review Checklist</b>: 25 quick checks for any pull request, each mapped to an OWASP Top 10 (2021) category, plus red-flag search patterns and a review workflow.</li>
+        </ul>
+
+        <h2>Who it's for</h2>
+        <ul>
+          <li>Backend, full-stack and frontend developers working in Python, Node, React or TypeScript.</li>
+          <li>Code reviewers and tech leads who want a consistent security checklist for pull requests.</li>
+          <li>Developers preparing for an AppSec review, a pentest or a security-focused interview.</li>
+          <li>Teams reviewing AI-generated code before it ships.</li>
+        </ul>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-coding-cheat-sheets" rel="noopener">Get the Secure Coding Cheat Sheets — $12</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Independent publication by Veramint. Not affiliated with or endorsed by the OWASP Foundation, the Python Software Foundation, the OpenJS Foundation or Meta. Educational reference; always check your library versions.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by the OWASP Foundation, the Python Software Foundation, the OpenJS Foundation or Meta. Trademarks belong to their respective owners. Educational reference only.</p>
+  </div>
+</footer>
+</body>
+</html>

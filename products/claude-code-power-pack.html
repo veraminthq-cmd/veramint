@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Power Pack — CLAUDE.md Templates, Hooks, Subagents &amp; Skills | Veramint</title>
+<meta name="description" content="A drop-in Claude Code configuration kit verified against the official docs: 4 CLAUDE.md templates, safe settings.json permissions, 10 slash commands, 5 subagents, 2 skills, 4 tested hooks and a 19-page workflow guide.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/claude-code-power-pack.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Claude Code Power Pack — CLAUDE.md Templates, Hooks, Subagents & Skills">
+<meta property="og:description" content="Drop-in Claude Code config verified against the official docs: CLAUDE.md templates, safe permissions, 10 commands, 5 subagents, 2 skills, 4 tested hooks and a 19-page guide.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/claude-code-power-pack.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Power Pack — Veramint">
+<meta name="twitter:description" content="Copy-paste Claude Code config: templates, permissions, commands, subagents, skills and hooks.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png">
+<link rel="icon" href="../assets/claude-code-power-pack.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Claude Code Power Pack","image":"https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png","description":"A drop-in Claude Code configuration kit: 4 CLAUDE.md templates, settings.json permissions explained rule by rule, 10 slash commands, 5 subagents, 2 skills, 4 tested hooks, an .mcp.json and a 19-page workflow guide. Every file verified against the official Claude Code documentation.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software Development","offers":{"@type":"Offer","price":"19.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/claude-code-power-pack"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"Claude Code Power Pack","item":"https://veraminthq-cmd.github.io/veramint/products/claude-code-power-pack.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Claude Code Power Pack</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/claude-code-power-pack.png" alt="Claude Code Power Pack cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Claude Code Power Pack</h1>
+          <p class="tagline">Stop rebuilding your Claude Code setup from scratch. Copy the .claude folder for permissions, commands, subagents and skills, add a CLAUDE.md from a template, and switch on the hooks by merging one settings block.</p>
+          <div class="buybox">
+            <span class="price">$19</span>
+            <p class="note">One-time purchase, free v1.x updates.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/claude-code-power-pack" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> ZIP (Markdown, JSON, Python, PDF)</li>
+              <li><b>Requires:</b> Claude Code; hooks need Python 3.8+</li>
+              <li><b>Platforms:</b> macOS, Linux, Windows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Every file format was checked against the official Claude Code documentation (December 2026), and every hook ships with a self-test. No guesswork, no outdated frontmatter, no made-up settings keys.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>4 CLAUDE.md templates</b>: general project, web app (TypeScript / React / Node), Python backend &amp; data, and monorepo, plus a path-scoped rules example and a CLAUDE.local.md template.</li>
+          <li><b>settings.json permissions, explained rule by rule</b>: a default policy (test commands and git status / diff / log / show / branch pre-approved, reads of .env and key files denied to Claude's file tools, rm&nbsp;-rf, sudo and git push --force denied in Bash, ordinary pushes ask first) and a stricter team variant. A shorter set of PowerShell rules is included for Windows.</li>
+          <li><b>10 slash commands</b>: /review, /test-fix, /explain, /refactor-plan, /commit-msg, /pr-description, /security-check, /docs, /onboard, /plan-feature.</li>
+          <li><b>5 subagents with tight tool lists</b>: code-reviewer, test-writer, docs-writer, debugger and security-reviewer, each with the right model for the job.</li>
+          <li><b>2 skills (SKILL.md)</b>: changelog-writer and api-endpoint-scaffold.</li>
+          <li><b>4 hooks</b> (Python, standard library only, no network calls of their own), off until you enable them: block Claude's Edit/Write tools from changing .env and secret files (shell commands are not covered), auto-format, run your tests when Claude tries to finish and send a failure back once (not a hard gate, so check the final result), and desktop notifications, with a self-test script.</li>
+          <li><b>.mcp.json</b> with GitHub, Sentry and Notion servers, using environment-variable placeholders (no secrets).</li>
+          <li><b>Extras</b>: a status line script (model, branch, context %, cost) and a "Senior Pair" output style.</li>
+          <li><b>19-page PDF guide</b>: how to structure CLAUDE.md, permission strategy for solo devs and teams, when to use commands vs skills vs subagents vs hooks, cost and context tips, and 10 power-user workflows.</li>
+        </ul>
+
+        <h2>Install in 5 minutes</h2>
+        <ul>
+          <li>Copy the <code>.claude</code> folder into your project.</li>
+          <li>Copy a CLAUDE.md template and fill in the placeholders.</li>
+          <li>Start Claude Code, type <code>/</code> and run <code>/onboard</code>.</li>
+        </ul>
+
+        <h2>Who it's for</h2>
+        <ul>
+          <li>Developers who use Claude Code daily and want consistent, repeatable results.</li>
+          <li>Tech leads rolling Claude Code out to a team with shared, safe defaults.</li>
+          <li>Anyone tired of approving the same commands or re-explaining the same conventions each session.</li>
+        </ul>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/claude-code-power-pack" rel="noopener">Get the Claude Code Power Pack — $19</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Independent product by Veramint. Not affiliated with, endorsed by or sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC. Permission rules and hooks reduce risk but do not guarantee security.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC. Our materials reduce risk; they do not guarantee security.</p>
+  </div>
+</footer>
+</body>
+</html>
