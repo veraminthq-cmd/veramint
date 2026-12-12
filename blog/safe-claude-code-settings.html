@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Safe Claude Code settings.json in 5 Minutes | Veramint Blog</title>
+<meta name="description" content="Stop approving the same Claude Code prompts again and again. A project settings.json that pre-approves routine commands, asks before common risky ones, and denies direct reads of secret files.">
+<link rel="canonical" href="https://dev.to/veramint_e136d3a79f95d20f/stop-approving-the-same-claude-code-prompts-50-times-a-day-a-safe-settingsjson-in-5-minutes-3d2i">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Stop approving the same Claude Code prompts 50 times a day: a safe settings.json in 5 minutes">
+<meta property="og:description" content="A project settings.json that pre-approves routine commands, asks before common risky ones, and denies direct reads of secret files.">
+<meta property="og:url" content="https://dev.to/veramint_e136d3a79f95d20f/stop-approving-the-same-claude-code-prompts-50-times-a-day-a-safe-settingsjson-in-5-minutes-3d2i">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A safe Claude Code settings.json in 5 minutes">
+<meta name="twitter:description" content="Pre-approve routine commands, ask before common risky ones, deny direct reads of secret files.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png">
+<link rel="icon" href="../assets/claude-code-power-pack.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Stop approving the same Claude Code prompts 50 times a day: a safe settings.json in 5 minutes","image":"https://veraminthq-cmd.github.io/veramint/assets/claude-code-power-pack.png","author":{"@type":"Organization","name":"Veramint"},"publisher":{"@type":"Organization","name":"Veramint","logo":{"@type":"ImageObject","url":"https://veraminthq-cmd.github.io/veramint/og-default.png"}},"mainEntityOfPage":"https://dev.to/veramint_e136d3a79f95d20f/stop-approving-the-same-claude-code-prompts-50-times-a-day-a-safe-settingsjson-in-5-minutes-3d2i"}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Safe Claude Code settings.json</p>
+      <h1>Stop approving the same Claude Code prompts 50 times a day: a safe settings.json in 5 minutes</h1>
+      <p class="post-meta" style="margin-bottom:24px">By the Veramint Team · Originally published on <a href="https://dev.to/veramint_e136d3a79f95d20f/stop-approving-the-same-claude-code-prompts-50-times-a-day-a-safe-settingsjson-in-5-minutes-3d2i" rel="noopener canonical">dev.to</a></p>
+
+      <div class="prose" style="max-width:none">
+        <p>If you use Claude Code daily, you know the loop: approve <code>npm test</code>. Approve <code>git diff</code>. Approve <code>npm test</code> again. Eventually you start clicking "yes" without reading, which is exactly when it asks to run something you really didn't want.</p>
+        <p>The fix is a project <code>settings.json</code> that does three things:</p>
+        <ul>
+          <li><b>Allows</b> the routine commands you run constantly.</li>
+          <li><b>Asks</b> for common commands that touch the network, install packages or rewrite history.</li>
+          <li><b>Denies</b> direct reads of secret files and the most obvious destructive commands.</li>
+        </ul>
+        <p>Put this in <code>.claude/settings.json</code> at the root of your repo (commit it so your whole team gets it):</p>
+        <pre><code>{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(npm test *)",
+      "Bash(npm run lint *)",
+      "Bash(npm run typecheck *)",
+      "Bash(pytest *)",
+      "Bash(ruff check *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(npm install *)",
+      "Bash(pip install *)",
+      "Bash(curl *)",
+      "Bash(docker *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(sudo *)"
+    ]
+  }
+}</code></pre>
+
+        <h2>Why each list matters</h2>
+        <p><b>allow</b> is about speed. These are commands you run constantly. Be aware that test and lint commands execute whatever is in your repo, including code Claude just edited, so only pre-approve them in projects you trust and review the diffs.</p>
+        <p><b>ask</b> is the "think for a second" list. Installing a package is a supply-chain decision (AI assistants sometimes suggest packages that don't exist, and attackers can register those names). <code>curl</code> and <code>docker</code> reach outside your project. <code>git push</code> and <code>reset --hard</code> change history. You still allow them, just consciously.</p>
+        <p><b>deny</b> is a guardrail, not a sandbox. Deny rules win over allow rules, so Claude's file tools are blocked from your <code>.env</code> files and keys, and plain <code>rm -rf</code> or <code>sudo</code> commands are refused. It does not stop everything: a script or test can still open those files, other spellings such as <code>rm -r -f</code> are not matched, and on Windows the <code>Bash(...)</code> rules don't cover the PowerShell tool. For real isolation, use sandboxing or keep secrets off the machine.</p>
+        <p>Note that <code>Read(.env.*)</code> also blocks <code>.env.example</code>. If you want Claude to see it, list your real env file names instead.</p>
+
+        <h2>Three habits that make it work</h2>
+        <ul>
+          <li><b>Keep personal tweaks out of the shared file.</b> Use <code>.claude/settings.local.json</code> for your own extra allows, and check that it is listed in <code>.gitignore</code>.</li>
+          <li><b>Review the "ask" prompts properly.</b> The whole point is that there are few of them now, so read them.</li>
+          <li><b>Add rules when you notice a pattern.</b> Approved the same command five times this week? Consider adding it to <code>allow</code>. Saw Claude reach for something it shouldn't? Add it to <code>deny</code>.</li>
+        </ul>
+
+        <div class="callout">
+          <p style="margin:0">Permissions are one piece. The <a href="../products/claude-code-power-pack.html">Claude Code Power Pack</a> includes an extended version of this settings file (plus a stricter team variant and Windows PowerShell rules), 4 CLAUDE.md templates, 10 slash commands, 5 subagents, 2 skills, optional hooks that block Claude's edit tools from changing secret files and auto-format your code, an MCP config and a 19-page workflow guide.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC. Our materials reduce risk; they do not guarantee security.</p>
+  </div>
+</footer>
+</body>
+</html>
