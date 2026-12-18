@@ -56,7 +56,7 @@
             <ul class="meta">
               <li><b>Format:</b> SKILL.md + 4 reference files + sample</li>
               <li><b>Works with:</b> Claude Code &amp; SKILL.md agents</li>
-              <li><b>Safe:</b> no scripts, no network, no credentials</li>
+              <li><b>Safe:</b> no scripts, no credentials</li>
             </ul>
           </div>
         </div>
@@ -68,7 +68,7 @@
         <h2>The 7-step workflow</h2>
         <ul>
           <li><b>1. Scope</b>: detects stack, entry points, trust boundaries, and whether dependencies or LLM features changed.</li>
-          <li><b>2. Checklist</b>: 60+ items mapped to OWASP Top 10 (2021) and the OWASP Top 10 for LLM Applications, starting with AI-specific red flags.</li>
+          <li><b>2. Checklist</b>: 60+ items, starting with AI-specific red flags; the rest are mapped to OWASP Top 10 (2021) and the OWASP Top 10 for LLM Applications.</li>
           <li><b>3. Findings</b>: severity, OWASP category, <code>file:line</code>, a one-sentence exploit scenario, the minimal fix as code, and a confidence level. No style noise, no invented problems.</li>
           <li><b>4. Dependency audit</b>: flags hallucinated or slopsquatted names, unused packages, loose version pins and install scripts, with scan commands for npm, pnpm, yarn, Python, Go, Rust and OSV-Scanner.</li>
           <li><b>5. LLM feature review</b>: prompt injection (direct and indirect), output handling, excessive agency, sensitive data, system-prompt leakage, retrieval access control and cost limits.</li>
@@ -87,7 +87,7 @@
           <li><code>README.md</code>: install and usage.</li>
         </ul>
 
-        <div class="callout"><b>Safe by design:</b> no scripts, no runtime network access, no credentials. The agent reads only your project files, never runs your app, and never writes exploit code.</div>
+        <div class="callout"><b>Safe by design:</b> no scripts and no credentials. The skill instructs the agent to read only files inside your project, not to run your app and not to write exploit code; your agent's own permission settings are what enforce this.</div>
 
         <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/secure-ai-code-review-skill" rel="noopener">Get Secure AI Code Review — $15</a></p>
         <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>A review reduces risk; it does not guarantee security. Keep a human in the loop and get a professional assessment for high-risk systems. OWASP is a trademark of the OWASP Foundation; this skill is independent.</em></p>

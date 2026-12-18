@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent AI Starter Kit (Python) — Ollama, Claude &amp; OpenAI Agents with Sentry Tracing | Veramint</title>
+<meta name="description" content="A small, readable Python kit with three AI agents (Researcher, Writer, Reviewer), safe tools, token budgets and optional Sentry tracing. Runs with local Ollama, or with Claude or OpenAI using your own API key.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/multi-agent-automation-starter-kit.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Multi-Agent Starter Kit — Python Agents with Sentry Tracing">
+<meta property="og:description" content="Three agents, safe tools, token budgets and optional Sentry tracing of model calls, tool calls and tokens.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/multi-agent-automation-starter-kit.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/multi-agent-starter.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi-Agent Starter Kit — Veramint">
+<meta name="twitter:description" content="A readable Python starter for building and observing multi-agent workflows.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/multi-agent-starter.png">
+<link rel="icon" href="../assets/multi-agent-starter.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Multi-Agent Starter Kit","image":"https://veraminthq-cmd.github.io/veramint/assets/multi-agent-starter.png","description":"A small, readable Python kit with three AI agents (Researcher, Writer, Reviewer), safe tools, token budgets and optional Sentry tracing. Runs with local Ollama, or with Claude or OpenAI using your own API key.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software","offers":{"@type":"Offer","price":"24.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/multi-agent-automation-starter-kit"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"Multi-Agent Starter Kit","item":"https://veraminthq-cmd.github.io/veramint/products/multi-agent-automation-starter-kit.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Multi-Agent Starter Kit</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/multi-agent-starter.png" alt="Multi-Agent Starter Kit cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Multi-Agent Starter Kit</h1>
+          <p class="tagline">Build a team of AI agents you can actually see. A small, readable Python starter for running and observing multi-agent workflows, with tracing and safe defaults.</p>
+          <div class="buybox">
+            <span class="price">$24</span>
+            <p class="note">One-time purchase, instant download.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/multi-agent-automation-starter-kit" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> ZIP with Python source, YAML recipes, sample data, tests, README, PDF guide and licence</li>
+              <li><b>Requires:</b> Python 3.11 or newer</li>
+              <li><b>Models:</b> local Ollama, or Anthropic / OpenAI with your own API key</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Many multi-agent demos are a black box. When a step is slow, burns tokens or a tool fails, it is hard to tell which one. This kit gives you a small team of agents that does a real task and can record agent runs, model calls, token counts and tool calls as Sentry traces.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>A small orchestrator in plain Python</b>: no heavy framework, commented code, three agents in a row. The Researcher uses tools, the Writer drafts and the Reviewer checks the draft against the notes.</li>
+          <li><b>Three safe tools</b>: read a local text file, fetch a web page as text (allow-listed sites only) and save markdown. There is no shell or code-execution tool.</li>
+          <li><b>Three ready recipes</b> in YAML: triage of a folder of text messages, a daily news brief from allow-listed sites and a competitor page summary.</li>
+          <li><b>Your choice of model</b>: local Ollama (default <code>qwen3:8b</code>, no API cost), Anthropic Claude or OpenAI with your own API key, plus any OpenAI-compatible server.</li>
+          <li><b>Optional Sentry AI-agent tracing</b>: <code>invoke_agent</code>, <code>chat</code> and <code>execute_tool</code> spans with model name, input and output tokens, tool duration and success. Without a DSN the kit still runs and nothing is sent to Sentry.</li>
+          <li><b>30 pytest tests</b> with a fake model backend, so they need no model, internet connection or Sentry account.</li>
+          <li><b>Illustrated PDF guide</b>: how it works, what you will see in Sentry, troubleshooting, and steps to add your own recipe, agent, tool or model backend.</li>
+          <li><b>Sources file</b>: the Sentry docs used, pinned package versions and what is still uncertain.</li>
+        </ul>
+
+        <h2>Guard rails</h2>
+        <ul>
+          <li>Human approval before any write outside the output folder.</li>
+          <li>Web allow-list with redirect checks.</li>
+          <li>A maximum number of tool-use steps per agent and a token budget per run.</li>
+          <li>Your <code>.env</code> file is never readable by the agents.</li>
+          <li>With tracing on, prompt and answer text are sent only if you turn that setting on.</li>
+        </ul>
+
+        <h2>What we tested</h2>
+        <p>The three recipes ran end-to-end on a local <code>qwen3:8b</code> model through Ollama. On our test PC the inbox triage recipe took about 2 minutes and used about 6,600 tokens; your hardware will give different results. The official Sentry OpenAI and Anthropic integrations were checked with mocked API responses, not with paid API calls.</p>
+
+        <h2>Who it's for</h2>
+        <ul>
+          <li>Developers and tinkerers who want a clear starting point for agent automations.</li>
+          <li>Indie hackers who want to automate a weekly chore using a local model, without API fees.</li>
+          <li>Teams who want observability on agents from day one.</li>
+        </ul>
+
+        <h2>Good to know</h2>
+        <p>AI output can be wrong, so check facts before acting on them. Local models are slower than cloud models and depend on your hardware. A Sentry account is optional and not included. Cloud API usage is billed by your provider.</p>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/multi-agent-automation-starter-kit" rel="noopener">Get the Multi-Agent Starter Kit — $24</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Independent product. Not affiliated with, endorsed by or sponsored by Sentry, Anthropic, OpenAI, Ollama or Alibaba (Qwen). Product names belong to their owners.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Sentry, Anthropic, OpenAI, Ollama, Alibaba or any other organization named on this site. Trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+</body>
+</html>

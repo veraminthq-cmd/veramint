@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor Security Rules Pack — MDC Project Rules for Secure AI Coding | Veramint</title>
+<meta name="description" content="Six Cursor MDC project rules for secure coding: one always-on core rule plus rules for Python web, Node/TypeScript, React, SQL and secrets, with a README and an illustrated PDF guide.">
+<link rel="canonical" href="https://veraminthq-cmd.github.io/veramint/products/cursor-security-rules-pack.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Veramint">
+<meta property="og:title" content="Cursor Security Rules Pack — MDC Project Rules for Secure AI Coding">
+<meta property="og:description" content="One always-on core rule plus scoped rules for Python web, Node/TypeScript, React, SQL and secrets.">
+<meta property="og:url" content="https://veraminthq-cmd.github.io/veramint/products/cursor-security-rules-pack.html">
+<meta property="og:image" content="https://veraminthq-cmd.github.io/veramint/assets/cursor-security-rules.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cursor Security Rules Pack — Veramint">
+<meta name="twitter:description" content="Drop-in security rules for Cursor projects, mapped to the OWASP Top 10.">
+<meta name="twitter:image" content="https://veraminthq-cmd.github.io/veramint/assets/cursor-security-rules.png">
+<link rel="icon" href="../assets/cursor-security-rules.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Cursor Security Rules Pack","image":"https://veraminthq-cmd.github.io/veramint/assets/cursor-security-rules.png","description":"Six Cursor MDC project rules for secure coding: one always-on core rule plus rules for Python web, Node/TypeScript, React, SQL and secrets, with a README and an illustrated PDF guide.","brand":{"@type":"Brand","name":"Veramint"},"category":"Software","offers":{"@type":"Offer","price":"15.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://veraminth.gumroad.com/l/cursor-security-rules-pack"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://veraminthq-cmd.github.io/veramint/"},{"@type":"ListItem","position":2,"name":"Cursor Security Rules Pack","item":"https://veraminthq-cmd.github.io/veramint/products/cursor-security-rules-pack.html"}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+    <nav class="nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#free">Free</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="detail">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Cursor Security Rules Pack</p>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img src="../assets/cursor-security-rules.png" alt="Cursor Security Rules Pack cover" width="1280" height="720">
+        </div>
+        <div>
+          <h1>Cursor Security Rules Pack</h1>
+          <p class="tagline">Project rules that push Cursor toward secure code by default: one always-on core rule plus scoped rules for Python web, Node/TypeScript, React, SQL and secrets.</p>
+          <div class="buybox">
+            <span class="price">$15</span>
+            <p class="note">One-time purchase, instant download.</p>
+            <a class="btn btn-primary" href="https://veraminth.gumroad.com/l/cursor-security-rules-pack" rel="noopener">Get it on Gumroad</a>
+            <ul class="meta">
+              <li><b>Format:</b> ZIP with 6 MDC rule files, Markdown and a PDF guide</li>
+              <li><b>Made for:</b> the Cursor desktop app (now Grok Build, see the note below)</li>
+              <li><b>Install:</b> copy into your repository; nothing to install</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p><b>Note on the rename:</b> Cursor is now Grok Build (renamed November 30, 2026). According to the vendor documentation, the Agents Window of the desktop app still reads these MDC project rules. The Terminal UI does not read them. We have not tested this pack in Grok Build. "Cursor" on this page means that desktop app.</p>
+
+        <p>AI-assisted code can repeat the same security mistakes: hardcoded keys, string-built SQL, endpoints that check login but not ownership, disabled TLS checks, XSS through unsanitised HTML and packages that do not exist. This pack puts short Never / Always rules in your project, in Cursor's MDC Project Rules format with <code>description</code>, <code>globs</code> and <code>alwaysApply</code> frontmatter.</p>
+
+        <h2>What's inside</h2>
+        <ul>
+          <li><b>Core security rule (always on)</b>: secrets, injection, access control and IDOR, input validation, crypto, SSRF, unsafe deserialization, dependency hallucination (slopsquatting), prompt injection and confirmation before destructive actions.</li>
+          <li><b>Python web rule</b>: Django, Flask and FastAPI security.</li>
+          <li><b>Node and TypeScript rule</b>: Express, parameterised queries, <code>execFile</code> and NoSQL operator injection.</li>
+          <li><b>React rule</b>: XSS, DOMPurify, CSP and CORS as server-side concerns, and token storage.</li>
+          <li><b>SQL and schema rule</b>: parameterisation, least-privilege roles and migration safety.</li>
+          <li><b>Secrets and config rule</b>: no hardcoded secrets, an example env file and git-ignore hygiene.</li>
+          <li><b>README and illustrated PDF guide</b>: how Cursor rules work, plus the vulnerability each rule targets shown as bad versus fixed code.</li>
+        </ul>
+        <p>The rules are mapped to the OWASP Top 10 and the OWASP Top 10 for LLM Applications. OWASP category codes in this pack use the Top 10:2021 numbering.</p>
+
+        <h2>How to set it up</h2>
+        <ul>
+          <li>Copy the hidden <code>.cursor</code> folder into your repository root. Turn on "show hidden files" if you do not see it.</li>
+          <li>Open the project and check the rules list in Settings. Menu names may differ in Grok Build.</li>
+          <li>Ask for a new endpoint and compare the output with and without the rules.</li>
+        </ul>
+
+        <h2>Who it's for</h2>
+        <ul>
+          <li>Developers shipping with Cursor who want safer first drafts.</li>
+          <li>Indie hackers and vibe coders launching real products with real users.</li>
+          <li>Tech leads who want a lightweight, shared security baseline for a team.</li>
+        </ul>
+
+        <h2>What it is not</h2>
+        <p>Rules are suggestions to the model, not enforcement: they do not guarantee secure code. Keep a human in the review loop and run real scanners in CI. The rule format and matching behaviour can change between versions, so verify against the current documentation.</p>
+        <p>Licence: personal and commercial use in your own projects, including your employer's and clients' repositories. Do not resell or redistribute the pack itself.</p>
+
+        <p style="margin-top:28px"><a class="btn btn-primary" href="https://veraminth.gumroad.com/l/cursor-security-rules-pack" rel="noopener">Get the Cursor Security Rules Pack — $15</a></p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:22px"><em>Independent product by Veramint. Not affiliated with, endorsed by or sponsored by Anysphere (maker of Cursor), the vendor of Grok Build or the OWASP Foundation. "Cursor", "Grok Build" and "OWASP" are trademarks of their respective owners.</em></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><span class="mark">V</span>Vera<span>mint</span></a>
+        <p>Practical, defensive security kits for developers who ship with AI.</p>
+      </div>
+      <nav class="social" aria-label="Social links">
+        <a href="https://x.com/VeramintHQ" rel="noopener">X / Twitter</a>
+        <a href="https://github.com/veraminthq-cmd" rel="noopener">GitHub</a>
+        <a href="https://dev.to/veramint_e136d3a79f95d20f" rel="noopener">dev.to</a>
+        <a href="https://veramint.hashnode.dev" rel="noopener">Hashnode</a>
+        <a href="https://instagram.com/veraminthq" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="foot-note"><b>Veramint Team.</b> Independent publisher; not affiliated with, endorsed by or sponsored by Anysphere, the vendor of Grok Build, the OWASP Foundation or any other organization named on this site. Trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+</body>
+</html>
